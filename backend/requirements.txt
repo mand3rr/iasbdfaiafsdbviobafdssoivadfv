@@ -1,0 +1,4 @@
+aiohttp
+protobuf
+pydantic
+rsa

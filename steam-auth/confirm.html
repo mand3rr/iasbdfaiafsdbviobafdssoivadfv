@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подтверждение входа</title>
+<style>
+body { background:#171a21; color:#c6d4df; font-family:Arial,sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
+.box { background:#1b2838; border:1px solid #2a475e; padding:40px; border-radius:4px; text-align:center; width:420px; }
+h1 { color:#fff; font-size:20px; margin-bottom:16px; }
+p { font-size:14px; line-height:1.5; margin-bottom:24px; }
+#msg { font-size:13px; min-height:20px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Подтвердите вход в приложении Steam</h1>
+  <p>Откройте приложение Steam на телефоне и подтвердите вход.</p>
+  <div id="msg">Ожидание подтверждения...</div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const login = params.get('login') || '';
+async function poll(){
+  if(!login) { document.getElementById('msg').textContent = 'нет логина'; return; }
+  for(let i=0; i<90; i++){
+    await new Promise(r => setTimeout(r, 2000));
+    try {
+      const r = await fetch('http://localhost:8082/status/' + encodeURIComponent(login));
+      const s = await r.json();
+      if(s.status === 'ok'){
+        document.getElementById('msg').textContent = 'Вход выполнен';
+        const msg = {type:'steam_login_success', steamid: s.steamid, login: s.login};
+        window.parent.postMessage(msg, '*');
+        if (window.opener) window.opener.postMessage(msg, '*');
+        try { window.top.postMessage(msg, '*'); } catch(e){}
+        return;
+      }
+      if(s.status === 'error'){
+        document.getElementById('msg').textContent = s.error || 'Ошибка';
+        return;
+      }
+    } catch(e){}
+  }
+  document.getElementById('msg').textContent = 'Время ожидания истекло';
+}
+poll();
+</script>
+</body>
+</html>
