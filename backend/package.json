@@ -1,0 +1,9 @@
+{
+  "name": "steam-backend",
+  "version": "1.0.0",
+  "description": "Steam cookies generator",
+  "main": "get_cookies.js",
+  "dependencies": {
+    "steam-session": "^1.8.0"
+  }
+}

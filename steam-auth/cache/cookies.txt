@@ -1,0 +1,5 @@
+#LWP-Cookies-2.0
+Set-Cookie3: timezoneName="Europe%2FMoscow"; path="/"; domain="steamcommunity.com"; path_spec; secure; expires="2027-12-04 22:00:31Z"; SameSite=None; version=0
+Set-Cookie3: sessionid=4118b86ebfc69613670570ee; path="/"; domain="steamcommunity.com"; path_spec; secure; discard; SameSite=None; version=0
+Set-Cookie3: steamCountry="SE%7C8c264b7c04c42df94a9c1add04f36bde"; path="/"; domain="steamcommunity.com"; path_spec; secure; discard; HttpOnly=None; SameSite=None; version=0
+Set-Cookie3: ak_bmsc="7A2327482ACD4F689BA130C209D48BB4~000000000000000000000000000000~YAAQvmpkX/Kn8B2iAQAAtkATQwIDIdVr611wQvypyBuqxdglvpY9g9erhmbyf0n/RtVFo4WhQVn9GCe6hjos3ZBqP/7lmDfCAmMJiQSIhZ0mmtJ0mklbVO9KSVMwhhreQ6q3Otaqfle/isT0e2HnV27Z+wA6qJyVY7qzl+d0eRjgPZlVMx3Y2vNTdA96kf8wbtcJquNf8opOCFsUOQUscmSnTOIC3Ttq/bkSOwdJw3GKjlGGTlxtUJNp9LLfrov7hy3wrGvzhaCXJsDjw+/IcU5fvmwYWON0v6lBRvR3hdHmbmky/APG6lRk3vrvoHclaqu20uo5YdlmVVVO4IFKBoYyrW3i3KNXQkrcuDcHpSb8ogV1Ipn0s8q0u5OgWEBMQ5Uu8Q=="; path="/"; domain=".steampowered.com"; path_spec; domain_dot; expires="2026-12-05 00:01:05Z"; HttpOnly=None; version=0
